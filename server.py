@@ -48,6 +48,9 @@ class Handler(SimpleHTTPRequestHandler):
         try:
             if path == '/api/topics':
                 return self.send_json(query('select id, name from topics order by name'))
+            if path == '/api/questions':
+                return self.send_json(query(
+                    'select q.id, q.text, t.name as topic from questions q join topics t on t.id = q.topic_id'))
             m = QUESTIONS_URL.fullmatch(path)
             if not m:
                 return self.send_json({'error': 'not found'}, 404)

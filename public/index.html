@@ -9,46 +9,156 @@
 </head>
 <body>
   <main>
-    <section id="picker" class="screen">
+    <!-- S1 · Who's playing -->
+    <section id="s1" class="screen">
       <div class="content">
-        <h1>Pick a topic</h1>
-        <p class="subtitle">Choose what to talk about, or let the app surprise you.</p>
-        <div id="topics" class="options"><p class="muted">Loading topics…</p></div>
-        <p id="picker-error" class="error" role="alert"></p>
+        <header class="header">
+          <div class="steps" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+          <span class="muted">1 of 3</span>
+        </header>
+        <h1>How many players?</h1>
+        <div class="stepper">
+          <button id="minus" class="round soft" aria-label="Fewer players">−</button>
+          <p><strong id="count" aria-live="polite">2</strong><span>players</span></p>
+          <button id="plus" class="round ink" aria-label="More players">+</button>
+        </div>
+        <h2 id="rel-title">How do you know each other?</h2>
+        <div id="relationships" class="rows" role="radiogroup" aria-labelledby="rel-title"></div>
       </div>
-      <button id="start" class="btn primary">Start</button>
+      <button class="btn primary" data-go="s2">Next</button>
     </section>
 
+    <!-- S2 · Occasion -->
+    <section id="s2" class="screen" hidden>
+      <div class="content">
+        <header class="header">
+          <button class="icon-btn" data-go="s1" aria-label="Back"><img src="assets/icon-back.svg" width="20" height="20" alt=""></button>
+          <div class="steps" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></div>
+          <span class="muted">2 of 3</span>
+        </header>
+        <h1 id="occ-title">What's the occasion?</h1>
+        <p class="subtitle">Questions to match the mood.</p>
+        <div id="occasions" class="options" role="radiogroup" aria-labelledby="occ-title"></div>
+        <h2 id="topic-title">Topic</h2>
+        <div id="topics" class="options" role="radiogroup" aria-labelledby="topic-title"><p class="muted">Loading topics…</p></div>
+        <p id="topics-error" class="error" role="alert"></p>
+      </div>
+      <button class="btn primary" data-go="s3">Next</button>
+    </section>
+
+    <!-- S3 · Questions & turns -->
+    <section id="s3" class="screen" hidden>
+      <div class="content">
+        <header class="header">
+          <button class="icon-btn" data-go="s2" aria-label="Back"><img src="assets/icon-back.svg" width="20" height="20" alt=""></button>
+          <div class="steps" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></div>
+          <span class="muted">3 of 3</span>
+        </header>
+        <div class="count-title">
+          <label for="qcount">How many questions?</label>
+          <output id="qcount-value" for="qcount">20</output>
+        </div>
+        <input id="qcount" class="slider" type="range" min="5" max="100" step="5" value="20">
+        <div class="scale" aria-hidden="true"><span>5</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+        <h2 id="mode-title">Who answers?</h2>
+        <div id="modes" class="rows" role="radiogroup" aria-labelledby="mode-title"></div>
+        <label class="switch-row">Add player names <input id="names-on" type="checkbox" role="switch" checked></label>
+        <div id="names" class="names"></div>
+      </div>
+      <button class="btn primary" data-go="s4">Done</button>
+    </section>
+
+    <!-- S4 · Ready -->
+    <section id="s4" class="screen" hidden>
+      <div class="content">
+        <header class="header">
+          <button class="icon-btn" data-go="s3" aria-label="Back"><img src="assets/icon-back.svg" width="20" height="20" alt=""></button>
+        </header>
+        <div id="hero" class="hero">
+          <p class="hero-label">Your game</p>
+          <p id="hero-title" class="hero-title"></p>
+          <div class="hero-players"><div id="hero-avatars" class="avatars"></div><span id="hero-line"></span></div>
+        </div>
+        <dl class="summary">
+          <div><dt>Players</dt><dd id="sum-players"></dd><button class="text-btn" data-go="s1">Edit</button></div>
+          <div><dt>Occasion</dt><dd id="sum-occasion"></dd><button class="text-btn" data-go="s2">Edit</button></div>
+          <div><dt>Questions</dt><dd id="sum-questions"></dd><button class="text-btn" data-go="s3">Edit</button></div>
+          <div><dt>Turns</dt><dd id="sum-turns"></dd><button class="text-btn" data-go="s3">Edit</button></div>
+        </dl>
+      </div>
+      <button id="start" class="btn primary">Start game</button>
+    </section>
+
+    <!-- G1 · Bottle -->
+    <section id="g1" class="screen" hidden>
+      <div class="content">
+        <header class="header">
+          <button class="icon-btn end" aria-label="End game"><img src="assets/icon-back.svg" width="20" height="20" alt=""></button>
+          <span id="bottle-chip" class="chip"></span>
+          <span id="bottle-count" class="muted"></span>
+        </header>
+        <p class="muted center">The bottle picks who answers</p>
+        <div id="circle" class="circle">
+          <div id="bottle" class="bottle"><img src="assets/bottle.svg" width="43" height="175" alt=""></div>
+        </div>
+        <div class="center" aria-live="polite">
+          <p class="muted">Answering</p>
+          <p id="bottle-name" class="big-name"></p>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="spin" class="btn outline">Spin again</button>
+        <button id="to-question" class="btn primary grow">To the question</button>
+      </div>
+    </section>
+
+    <!-- G2 / G3 · Question -->
     <section id="game" class="screen" hidden>
       <div class="content">
         <header class="header">
-          <button id="end" class="icon-btn" aria-label="End and see results"><img src="assets/icon-back.svg" width="20" height="20" alt=""></button>
+          <button class="icon-btn end" aria-label="End game"><img src="assets/icon-back.svg" width="20" height="20" alt=""></button>
+          <div class="bar"><i id="bar-fill"></i></div>
           <span id="counter" class="muted"></span>
         </header>
+        <div id="queue-wrap" hidden>
+          <p id="round" class="muted"></p>
+          <ol id="queue" class="queue"></ol>
+        </div>
+        <div id="answering" class="answering" hidden>
+          <span id="answering-avatar" class="avatar"></span>
+          <p><span class="muted">Answering</span><strong id="answering-name" aria-live="polite"></strong></p>
+        </div>
         <div id="card" class="card">
-          <span id="topic-chip" class="chip"></span>
+          <div class="chips"><span id="occ-chip" class="chip"></span><span id="adult-chip" class="chip adult" hidden>18+</span><span id="topic-chip" class="chip"></span></div>
+          <p id="question-for" class="hint" hidden></p>
           <p id="question" class="question" aria-live="polite"></p>
-          <p class="hint">Ask a follow-up question</p>
+          <p id="hint" class="hint"></p>
         </div>
         <p id="note" class="muted note"></p>
         <p id="error" class="error" role="alert"></p>
       </div>
       <div class="actions">
-        <button id="skip" class="btn soft"><span>Skip</span><small>didn't answer</small></button>
-        <button id="next" class="btn primary grow">Next question</button>
+        <button id="skip" class="btn soft"><span>Skip</span><small id="skips-left"></small></button>
+        <button id="retry" class="btn outline grow" hidden>Try again</button>
+        <button id="answer" class="btn primary grow"></button>
       </div>
     </section>
 
+    <!-- G5 · Finish -->
     <section id="finish" class="screen" hidden>
       <div class="content">
-        <p id="finish-topic" class="muted"></p>
-        <h1 class="big">Now that was a conversation!</h1>
+        <p id="finish-line" class="muted"></p>
+        <h1 class="big">What a conversation!</h1>
         <div class="stats">
-          <div class="stat"><strong id="answered">0</strong><span>answered</span></div>
-          <div class="stat"><strong id="skipped">0</strong><span>skipped</span></div>
+          <div class="stat"><strong id="stat-done">0</strong><span>questions done</span></div>
+          <div class="stat"><strong id="stat-skips">0</strong><span>skips</span></div>
+          <div id="stat-players" class="stat wide" hidden><strong id="stat-answers"></strong><span id="stat-answers-label"></span></div>
         </div>
       </div>
-      <button id="again" class="btn primary">Pick another topic</button>
+      <div class="stack">
+        <button id="more" class="btn primary">10 more questions</button>
+        <button class="btn soft wide" data-go="s1">New game</button>
+      </div>
     </section>
   </main>
   <script type="module" src="app.js"></script>

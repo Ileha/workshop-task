@@ -1,13 +1,64 @@
+/* Rubik, bundled in fonts/ so the page works offline (SIL Open Font License, see fonts/OFL.txt). Variable font: one file covers weights 400–700. */
+@font-face {
+  font-family: 'Rubik'; font-style: normal; font-weight: 400 700; font-display: swap;
+  src: url(fonts/rubik-latin-ext.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Rubik'; font-style: normal; font-weight: 400 700; font-display: swap;
+  src: url(fonts/rubik-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+:root {
+  --bg: #fbf8f4;
+  --ink: #2b2740;
+  --muted: #6b6580;
+  --soft: #efeaf7;
+  --line: #ece6f2;
+  --white: #fff;
+}
 * { box-sizing: border-box; }
-body { margin: 0; font-family: system-ui, sans-serif; background: #fdf6ee; color: #222; }
-main { max-width: 600px; margin: 0 auto; padding: 24px 16px; text-align: center; }
-h1 { font-size: 1.6rem; }
-button { font: inherit; padding: 12px 20px; margin: 6px; border: 2px solid #c0504d; border-radius: 999px; background: #fff; color: #c0504d; cursor: pointer; }
-button.primary { background: #c0504d; color: #fff; }
-button:focus-visible { outline: 3px solid #333; outline-offset: 2px; }
-.topics { display: flex; flex-wrap: wrap; justify-content: center; margin-bottom: 16px; }
-.topic-name { text-transform: uppercase; letter-spacing: .1em; color: #c0504d; font-weight: 600; }
-.card { min-height: 200px; display: flex; align-items: center; justify-content: center; padding: 32px 24px; margin: 16px 0; background: #fff; border-radius: 20px; box-shadow: 0 6px 24px rgba(0,0,0,.08); }
-.card p { font-size: 1.6rem; line-height: 1.35; margin: 0; }
-.note { min-height: 1.2em; color: #666; font-size: .9rem; }
-.error { color: #b00020; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: 'Rubik', system-ui, sans-serif; }
+main { max-width: 390px; margin: 0 auto; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; }
+button:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+.screen { display: flex; flex-direction: column; gap: 16px; min-height: 100dvh; padding: 48px 20px 32px; }
+.screen[hidden] { display: none; }
+.content { flex: 1; display: flex; flex-direction: column; gap: 12px; }
+
+h1 { margin: 0; font-size: 28px; line-height: 35px; font-weight: 700; }
+h1.big { font-size: 36px; line-height: 42px; }
+.subtitle, .muted { margin: 0; font-size: 14px; line-height: 17px; color: var(--muted); }
+
+/* Topic options (Figma "Occasion button") */
+.options { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
+.option { display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 8px 12px; text-align: left;
+  background: var(--white); border: 1px solid var(--line); border-radius: 16px; font-size: 14px; line-height: 18px; font-weight: 500; }
+.option .dot { width: 10px; height: 10px; border-radius: 5px; flex-shrink: 0; }
+.option[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+
+/* Buttons */
+.btn { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 56px; padding: 0 16px; border-radius: 28px; font-size: 16px; line-height: 20px; font-weight: 600; }
+.btn.primary { width: 100%; background: var(--ink); color: var(--bg); }
+.btn.soft { width: 116px; flex-shrink: 0; background: var(--soft); font-size: 15px; }
+.btn.soft small { font-size: 12px; line-height: 16px; font-weight: 400; color: var(--muted); }
+.btn:disabled { opacity: .6; cursor: wait; }
+.actions { display: flex; gap: 12px; }
+.icon-btn { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 22px; background: var(--soft); }
+
+/* Question screen */
+.header { display: flex; align-items: center; justify-content: space-between; height: 44px; margin-bottom: 4px; }
+.card { flex: 1; display: flex; flex-direction: column; gap: 16px; padding: 24px; border-radius: 32px; background: var(--card, #fbddea); }
+.chip { align-self: flex-start; padding: 5px 12px; border-radius: 14px; background: var(--white); font-size: 13px; line-height: 17px; font-weight: 500; }
+.question { flex: 1; display: flex; align-items: center; margin: 0; font-size: 28px; line-height: 35px; font-weight: 600; }
+.hint { margin: 0; font-size: 14px; line-height: 18px; color: #5e4452; }
+.error { margin: 0; font-size: 14px; color: #a3354d; }
+.error:empty, .note:empty { display: none; }
+
+/* Finish screen */
+.content .big { margin-bottom: 8px; }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.stat { display: flex; flex-direction: column; gap: 8px; padding: 16px; border-radius: 20px; background: var(--white); border: 1px solid var(--line); }
+.stat strong { font-size: 32px; line-height: 38px; font-weight: 700; }
+.stat span { font-size: 13px; line-height: 16px; color: var(--muted); }

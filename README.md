@@ -32,24 +32,45 @@ Opening `index.html` by double-clicking will **not** work: browsers block JavaSc
 modules loaded from `file://`, so the page must be served over http.
 
 ## Using the app
-- Tap a topic, then **Start**. Choosing **Surprise me**, or pressing Start without choosing, picks a random topic.
-- **Next question** loads a new question and counts the current one as answered.
-  **Skip** loads a new question and counts it as skipped.
-  The app avoids repeating questions within a topic when it can.
-- The back button (top left) ends the round and shows how many questions were answered and skipped.
-- **Pick another topic** goes back to the topic list.
+Setup takes three steps; every step has defaults, so Next → Next → Done → Start game works.
 
-The look follows the Figma design "style B" (Occasion, Question and Final screens),
-font Rubik from Google Fonts.
+1. **Who's playing:** 2–12 players and how you know each other. Romantic partner is offered for 2 players,
+   Several couples for 3 or more (the choice switches automatically when you change the count).
+2. **Occasion:** 14 occasions in 5 color groups. Romance occasions only appear for couples.
+   Below it, the **question type** (Truth / Would you rather / Never have I ever / Surprise me).
+3. **Questions & turns:** number of questions (5–100), who answers, and optional player names.
+4. **Ready:** a summary with Edit links, then **Start game**.
+
+Who answers:
+- **Bottle:** before each question the bottle spins and points at a random player (never the same player 3 times in a row).
+- **In turns:** players answer in order; the queue shows who is now and next, and the button reads "Pass → name".
+- **Whoever wants:** no player is shown.
+
+During the game: **Skip** gives a new question (2 skips per game, they don't count toward progress).
+**Answered** / **Pass** counts the question for that player. The game ends at the chosen number of questions,
+or with the back button (top left). The finish screen shows questions done, skips and answers per player;
+**10 more questions** continues the same game.
+
+18+ occasions (Party with drinks, Bachelorette / bachelor) ask the API for PG-13 questions,
+except when players are Family or Coworkers. Everything else uses PG.
+
+The occasion doesn't choose the questions themselves: the question service has no occasion data,
+so it sets the card color, the tags and the 18+ rating.
+
+Design: Figma "style B". Rules: `Getting-to-know-you questions — app logic spec.md`.
+Not built yet from the spec: start screen, Quick start, Continue, presets, pause sheet,
+saving favorites, dares, question depth, offline question bank.
 
 ## Troubleshooting
 | What you see | What to do |
 |---|---|
-| "Too fast, wait a second and press Next again." | The API allows about 5 requests per 5 seconds per device. Wait and retry. |
+| "Too fast, wait a second and try again." | The API allows about 5 requests per 5 seconds per device. Wait and retry. |
 | "Could not reach the question service…" | No internet, or the API is down. Check https://api.truthordarebot.xyz/v1/truth in the browser. |
 
 ## Files
 - `index.html`: page layout
-- `app.js`: topics, calls to the question API, button handling
+- `app.js`: screens, game flow, calls to the question API
+- `data.js`: occasions, relationships, turn modes, colors
+- `game.js`: game rules (tested by `node game.test.mjs`)
 - `style.css`: styles (colors and sizes taken from the Figma design)
-- `assets/icon-back.svg`: back icon exported from the Figma design
+- `assets/`: icons and bottle exported from the Figma design

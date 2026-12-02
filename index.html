@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Get to know each other</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <section id="picker">
+      <h1>Pick a topic</h1>
+      <div id="topics" class="topics"><p>Loading topics…</p></div>
+      <button id="surprise" class="primary">Surprise me</button>
+    </section>
+
+    <section id="game" hidden>
+      <p id="topic-name" class="topic-name"></p>
+      <div class="card" aria-live="polite">
+        <p id="question"></p>
+      </div>
+      <p id="note" class="note"></p>
+      <button id="next" class="primary">Next question</button>
+      <button id="change">Change topic</button>
+    </section>
+
+    <p id="error" class="error" role="alert"></p>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

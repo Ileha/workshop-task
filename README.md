@@ -32,10 +32,15 @@ Opening `index.html` by double-clicking will **not** work: browsers block JavaSc
 modules loaded from `file://`, so the page must be served over http.
 
 ## Using the app
-- Click a topic, or **Surprise me** to get a random one. The topic name shows above the question.
-- **Next question** fetches a new random question for that topic from the API.
-  The app skips questions it has already shown in this topic when it can.
-- **Change topic** takes you back to the topic list.
+- Tap a topic, then **Start**. Choosing **Surprise me**, or pressing Start without choosing, picks a random topic.
+- **Next question** loads a new question and counts the current one as answered.
+  **Skip** loads a new question and counts it as skipped.
+  The app avoids repeating questions within a topic when it can.
+- The back button (top left) ends the round and shows how many questions were answered and skipped.
+- **Pick another topic** goes back to the topic list.
+
+The look follows the Figma design "style B" (Occasion, Question and Final screens),
+font Rubik from Google Fonts.
 
 ## Troubleshooting
 | What you see | What to do |
@@ -46,4 +51,5 @@ modules loaded from `file://`, so the page must be served over http.
 ## Files
 - `index.html`: page layout
 - `app.js`: topics, calls to the question API, button handling
-- `style.css`: styles
+- `style.css`: styles (colors and sizes taken from the Figma design)
+- `assets/icon-back.svg`: back icon exported from the Figma design

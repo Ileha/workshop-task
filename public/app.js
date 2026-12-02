@@ -1,8 +1,12 @@
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js';
-
-const db = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 const $ = (id) => document.getElementById(id);
+
+// Fetches JSON from server.py; throws with the server's error message on failure.
+async function getJSON(url) {
+  const res = await fetch(url);
+  const body = await res.json().catch(() => null);
+  if (!res.ok) throw new Error(body?.error || `HTTP ${res.status}`);
+  return body;
+}
 
 let topics = [];
 let questions = [];
@@ -20,9 +24,11 @@ export function shuffle(arr) {
 function showError(msg) { $('error').textContent = msg; }
 
 async function loadTopics() {
-  const { data, error } = await db.from('topics').select('id, name').order('name');
-  if (error) return showError('Could not load topics: ' + error.message);
-  topics = data;
+  try {
+    topics = await getJSON('/api/topics');
+  } catch (e) {
+    return showError('Could not load topics: ' + e.message);
+  }
   const box = $('topics');
   box.replaceChildren();
   if (!topics.length) return showError('No topics in the database yet.');
@@ -36,9 +42,13 @@ async function loadTopics() {
 
 async function startTopic(topic) {
   showError('');
-  // shortcut: loads the whole topic at once, fine for hundreds of questions; page or use a random RPC if a topic reaches thousands.
-  const { data, error } = await db.from('questions').select('text').eq('topic_id', topic.id);
-  if (error) return showError('Could not load questions: ' + error.message);
+  // shortcut: loads the whole topic at once, fine for hundreds of questions; page the API if a topic reaches thousands.
+  let data;
+  try {
+    data = await getJSON(`/api/topics/${topic.id}/questions`);
+  } catch (e) {
+    return showError('Could not load questions: ' + e.message);
+  }
   if (!data.length) return showError(`Topic "${topic.name}" has no questions yet.`);
   questions = shuffle(data.map((q) => q.text));
   index = 0;

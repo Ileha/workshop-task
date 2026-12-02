@@ -1,79 +1,63 @@
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js';
+// Questions come from the public Truth or Dare API (https://api.truthordarebot.xyz): free, no key, CORS open.
+const API = 'https://api.truthordarebot.xyz/v1';
+// Topic = the API's question type. Paranoia/dare are left out: they need a group or are not conversation questions.
+const TOPICS = [
+  { id: 'truth', name: 'Truth' },
+  { id: 'wyr', name: 'Would you rather' },
+  { id: 'nhie', name: 'Never have I ever' },
+];
 
-const db = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 const $ = (id) => document.getElementById(id);
-
-let topics = [];
-let questions = [];
-let index = 0;
-
-export function shuffle(arr) {
-  const a = [...arr];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
+let topic = null;
+let seen = new Set();
 
 function showError(msg) { $('error').textContent = msg; }
 
-async function loadTopics() {
-  const { data, error } = await db.from('topics').select('id, name').order('name');
-  if (error) return showError('Could not load topics: ' + error.message);
-  topics = data;
-  const box = $('topics');
-  box.replaceChildren();
-  if (!topics.length) return showError('No topics in the database yet.');
-  for (const t of topics) {
-    const b = document.createElement('button');
-    b.textContent = t.name;
-    b.onclick = () => startTopic(t);
-    box.append(b);
+export async function fetchQuestion(topicId, seenIds) {
+  // The API returns one random question per call; retry a few times to skip ones already shown.
+  for (let i = 0; i < 3; i++) {
+    const res = await fetch(`${API}/${topicId}?rating=pg`);
+    if (res.status === 429) throw new Error('Too fast, wait a second and press Next again.');
+    if (!res.ok) throw new Error(`Question service error (${res.status}).`);
+    const q = await res.json();
+    if (!seenIds.has(q.id) || i === 2) return q;
   }
 }
 
-async function startTopic(topic) {
+async function next() {
   showError('');
-  // shortcut: loads the whole topic at once, fine for hundreds of questions; page or use a random RPC if a topic reaches thousands.
-  const { data, error } = await db.from('questions').select('text').eq('topic_id', topic.id);
-  if (error) return showError('Could not load questions: ' + error.message);
-  if (!data.length) return showError(`Topic "${topic.name}" has no questions yet.`);
-  questions = shuffle(data.map((q) => q.text));
-  index = 0;
-  $('topic-name').textContent = 'Topic: ' + topic.name;
-  $('note').textContent = '';
-  $('question').textContent = questions[0];
+  $('next').disabled = true;
+  try {
+    const q = await fetchQuestion(topic.id, seen);
+    seen.add(q.id);
+    $('question').textContent = q.question;
+  } catch (e) {
+    // fetch throws TypeError when the network is down; our own errors already have a readable message.
+    showError(e instanceof TypeError ? 'Could not reach the question service. Check your internet connection.' : e.message);
+  } finally {
+    $('next').disabled = false;
+  }
+}
+
+function startTopic(t) {
+  topic = t;
+  seen = new Set();
+  $('topic-name').textContent = 'Topic: ' + t.name;
+  $('question').textContent = 'Loading…';
   $('picker').hidden = true;
   $('game').hidden = false;
+  next();
 }
 
-function next() {
-  index++;
-  $('note').textContent = '';
-  if (index >= questions.length) {
-    questions = shuffle(questions);
-    index = 0;
-    $('note').textContent = 'All questions seen — starting over.';
-  }
-  $('question').textContent = questions[index];
+for (const t of TOPICS) {
+  const b = document.createElement('button');
+  b.textContent = t.name;
+  b.onclick = () => startTopic(t);
+  $('topics').append(b);
 }
-
-$('surprise').onclick = () => {
-  if (topics.length) startTopic(topics[Math.floor(Math.random() * topics.length)]);
-};
+$('surprise').onclick = () => startTopic(TOPICS[Math.floor(Math.random() * TOPICS.length)]);
 $('next').onclick = next;
 $('change').onclick = () => {
   $('game').hidden = true;
   $('picker').hidden = false;
 };
-
-if (new URLSearchParams(location.search).has('test')) {
-  const input = [1, 2, 3, 4, 5];
-  const out = shuffle(input);
-  console.assert(out.length === input.length && [...out].sort().join() === input.join(), 'shuffle must be a permutation');
-  console.log('self-check done');
-}
-
-loadTopics();

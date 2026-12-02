@@ -1,0 +1,24 @@
+# 2 skips per game; skips don't move progress.
+url: http://localhost:8000/?mock
+name: Skip limit
+---
+- launchApp
+- tapOn: "Next"
+- tapOn: "Next"
+- tapOn: "Whoever wants"
+- tapOn: "Done"
+- tapOn: "Start game"
+- assertVisible: "Test question 1"
+- assertVisible: "2 left"
+- tapOn: "Skip"
+- assertVisible: "Test question 2"
+- assertVisible: "1 left"
+- tapOn: "Skip"
+- assertVisible: "0 left"
+- assertVisible: "1/20"
+- tapOn:
+    css: "#game .end"   # "End game" button on the question screen
+- assertVisible: "What a conversation!"
+- assertVisible:
+    text: "2"
+    above: "skips"

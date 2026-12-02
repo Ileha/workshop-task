@@ -51,6 +51,8 @@ h2 { margin: 8px 0 0; font-size: 22px; line-height: 28px; font-weight: 700; }
 .btn.outline { width: 134px; flex-shrink: 0; border: 2px solid var(--ink); }
 .btn.grow { width: auto; }
 .actions { display: flex; gap: 12px; }
+/* Main buttons stay at the bottom of the screen while long setup lists scroll (as in the design). */
+.screen > .btn, .screen > .actions, .screen > .stack { position: sticky; bottom: 16px; z-index: 1; }
 .stack { display: flex; flex-direction: column; gap: 8px; }
 .text-btn { height: 32px; padding: 0 8px; border-radius: 12px; font-size: 14px; font-weight: 500; }
 

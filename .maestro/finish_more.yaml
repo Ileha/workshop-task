@@ -1,5 +1,5 @@
 # Finish screen counts answers; 10 more questions continues the same game; New game restarts setup.
-url: http://localhost:8000/?mock
+appId: com.workshop.gettoknow
 name: Finish, 10 more, new game
 ---
 - launchApp
@@ -13,7 +13,7 @@ name: Finish, 10 more, new game
 - tapOn: "Answered"
 - assertVisible: "3/20"
 - tapOn:
-    css: "#game .end"   # "End game" button on the question screen
+    id: "end-game"   # back button on the game screens
 - assertVisible: "What a conversation!"
 - assertVisible:
     text: "2"
@@ -21,6 +21,6 @@ name: Finish, 10 more, new game
 - tapOn: "10 more questions"
 - assertVisible: "3/30"
 - tapOn:
-    css: "#game .end"   # "End game" button on the question screen
+    id: "end-game"   # back button on the game screens
 - tapOn: "New game"
 - assertVisible: "How many players?"

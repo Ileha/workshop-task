@@ -1,5 +1,5 @@
 # Edit on the summary goes back to the right step and keeps the other settings.
-url: http://localhost:8000/?mock
+appId: com.workshop.gettoknow
 name: Summary edit links
 ---
 - launchApp
@@ -8,8 +8,7 @@ name: Summary edit links
 - tapOn: "Done"
 - assertVisible: "First date"
 - tapOn:
-    text: "Edit"
-    index: 1   # 0 Players, 1 Occasion, 2 Questions, 3 Turns
+    id: "edit-occasion"   # Edit link on the Occasion row
 - assertVisible: "What's the occasion?"
 - tapOn: "Road trip"
 - tapOn: "Next"

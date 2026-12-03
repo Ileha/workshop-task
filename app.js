@@ -5,7 +5,6 @@ import * as g from './game.js';
 const API = 'https://api.truthordarebot.xyz/v1';
 const $ = (id) => document.getElementById(id);
 const SCREENS = ['s1', 's2', 's3', 's4', 'g1', 'game', 'finish'];
-const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 // Setup state (spec GameSettings shape, plus the API question type).
 const settings = {
@@ -223,7 +222,7 @@ function spin() {
   setTimeout(() => {
     $('bottle-name').textContent = session.players[pick].name;
     $('spin').disabled = $('to-question').disabled = false;
-  }, reducedMotion.matches ? 0 : 1200);
+  }, 1200); // always spin, even with reduced motion: the spin is core to the game
 }
 
 function renderQuestionScreen() {

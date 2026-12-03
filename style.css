@@ -123,7 +123,7 @@ h2 { margin: 8px 0 0; font-size: 22px; line-height: 28px; font-weight: 700; }
 .circle .seat { position: absolute; width: 56px; height: 56px; border-radius: 28px; border: 3px solid var(--bg); font-size: 20px; font-weight: 700; transform: translate(-50%, -50%); }
 .bottle { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; transition: transform 1.2s cubic-bezier(.2, .8, .2, 1); }
 .big-name { margin: 4px 0 0; min-height: 43px; font-size: 34px; line-height: 43px; font-weight: 700; }
-@media (prefers-reduced-motion: reduce) { .bottle, .bar i { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
 
 /* G2 / G3: question */
 .answering { display: flex; align-items: center; gap: 12px; }

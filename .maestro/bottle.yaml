@@ -1,0 +1,20 @@
+# Bottle: someone is picked before every question (random, so no name is checked).
+url: http://localhost:8000/?mock
+name: Bottle picks who answers
+---
+- launchApp
+- tapOn: "Next"
+- tapOn: "Next"
+- tapOn: "Done"
+- tapOn: "Start game"
+- assertVisible: "The bottle picks who answers"
+- assertVisible: "Answering"
+- assertVisible: "1/20"
+- tapOn: "To the question"
+- assertVisible: "Test question 1"
+- tapOn: "Answered"
+- assertVisible: "The bottle picks who answers"
+- assertVisible: "2/20"
+- tapOn: "Spin again"
+- tapOn: "To the question"
+- assertVisible: "Test question 2"

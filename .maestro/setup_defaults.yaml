@@ -1,0 +1,16 @@
+# Defaults all the way: Next → Next → Done reaches the summary.
+url: http://localhost:8000/?mock
+name: Setup with defaults
+---
+- launchApp
+- assertVisible: "How many players?"
+- tapOn: "Next"
+- assertVisible: "What's the occasion?"
+- tapOn: "Next"
+- assertVisible: "How many questions?"
+- tapOn: "Done"
+- assertVisible: "Your game"
+- assertVisible: "First date"
+- assertVisible: "2 players, romantic partner"
+- assertVisible: "20 questions"
+- assertVisible: "Bottle"

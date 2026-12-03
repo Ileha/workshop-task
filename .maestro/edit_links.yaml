@@ -1,0 +1,18 @@
+# Edit on the summary goes back to the right step and keeps the other settings.
+url: http://localhost:8000/?mock
+name: Summary edit links
+---
+- launchApp
+- tapOn: "Next"
+- tapOn: "Next"
+- tapOn: "Done"
+- assertVisible: "First date"
+- tapOn:
+    text: "Edit"
+    index: 1   # 0 Players, 1 Occasion, 2 Questions, 3 Turns
+- assertVisible: "What's the occasion?"
+- tapOn: "Road trip"
+- tapOn: "Next"
+- tapOn: "Done"
+- assertVisible: "Road trip"
+- assertVisible: "2 players, romantic partner"

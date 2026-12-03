@@ -67,10 +67,46 @@ saving favorites, dares, question depth, offline question bank.
 | "Too fast, wait a second and try again." | The API allows about 5 requests per 5 seconds per device. Wait and retry. |
 | "Could not reach the question service…" | No internet, or the API is down. Check https://api.truthordarebot.xyz/v1/truth in the browser. |
 
+## Tests
+**Game rules** (no browser needed):
+```bash
+node game.test.mjs
+```
+
+**End-to-end flows** with [Maestro](https://maestro.dev) (web support is in beta: Chromium only, fixed window size).
+Needs Java 17+.
+```bash
+curl -fsSL "https://get.maestro.mobile.dev" | bash   # install once
+python3 -m http.server 8000 &                        # start the app
+maestro test .maestro/                               # run all flows
+maestro test .maestro/bottle.yaml                    # or one flow
+```
+The flows open `http://localhost:8000/?mock`. In mock mode the app shows fixed questions
+("Test question 1", "Test question 2"…) instead of calling the question service, and the bottle
+stops at once, so tests don't depend on the network or its rate limit. Use `?mock` only for tests.
+
+| Flow | Checks |
+|---|---|
+| `setup_defaults.yaml` | Next → Next → Done reaches the summary with the default settings |
+| `couples_swap.yaml` | Romantic partner ↔ Several couples with player count; romance occasions only for couples |
+| `edit_links.yaml` | Edit on the summary returns to the right step and keeps the rest |
+| `in_turns.yaml` | Named players answer in order, "Pass → name", round counter |
+| `bottle.yaml` | Bottle screen before each question, progress counter |
+| `skip_limit.yaml` | 2 skips per game, skips don't move progress |
+| `finish_more.yaml` | Finish stats, 10 more questions, New game |
+
+Maestro web quirks found while writing the flows (Maestro 2.13, beta):
+- Icon buttons are found by CSS (`css: "#plus"`, `css: "#game .end"`): their `aria-label` isn't matched as text.
+- Taps don't scroll the page; use `scrollUntilVisible` for elements below the visible area.
+- Tapping a second text field doesn't move keyboard focus, and the Tab key isn't supported,
+  so the flows type only the first player name.
+- The full run takes about 7 minutes; Maestro waits up to ~30 s after taps that don't change the page.
+
 ## Files
 - `index.html`: page layout
 - `app.js`: screens, game flow, calls to the question API
 - `data.js`: occasions, relationships, turn modes, colors
 - `game.js`: game rules (tested by `node game.test.mjs`)
+- `.maestro/`: end-to-end test flows
 - `style.css`: styles (colors and sizes taken from the Figma design)
 - `assets/`: icons and bottle exported from the Figma design

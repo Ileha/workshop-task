@@ -5,6 +5,10 @@ import * as g from './game.js';
 const API = 'https://api.truthordarebot.xyz/v1';
 const $ = (id) => document.getElementById(id);
 const SCREENS = ['s1', 's2', 's3', 's4', 'g1', 'game', 'finish'];
+// ?mock is for automated tests only: fixed questions, no network, instant bottle spin.
+const MOCK = new URLSearchParams(location.search).has('mock');
+let mockCount = 0;
+const mockQuestion = () => ({ id: `mock${++mockCount}`, question: `Test question ${mockCount}` });
 
 // Setup state (spec GameSettings shape, plus the API question type).
 const settings = {
@@ -284,7 +288,7 @@ async function loadQuestion() {
   $('answer').hidden = false;
   setBusy(true);
   try {
-    const q = await fetchQuestion(session.topic.id, session.seen, session.rating);
+    const q = MOCK ? mockQuestion() : await fetchQuestion(session.topic.id, session.seen, session.rating);
     session.seen.add(q.id);
     $('question').textContent = q.question;
     return true;

@@ -1,0 +1,30 @@
+{
+  "expo": {
+    "name": "Get to know each other",
+    "slug": "get-to-know-each-other",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#fbf8f4",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.workshop.gettoknow"
+    },
+    "android": {
+      "package": "com.workshop.gettoknow",
+      "adaptiveIcon": {
+        "backgroundColor": "#fbf8f4",
+        "foregroundImage": "./assets/images/android-icon-foreground.png",
+        "backgroundImage": "./assets/images/android-icon-background.png",
+        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+      }
+    },
+    "web": {
+      "favicon": "./assets/images/favicon.png"
+    },
+    "plugins": [
+      "expo-font"
+    ]
+  }
+}

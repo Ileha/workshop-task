@@ -1,30 +1,31 @@
 # In turns: players answer in order, the round counter goes up after the last one.
-# Only the first name is typed: in Maestro web (beta) tapping another input doesn't move
-# keyboard focus, so text for later fields lands in the first one. Others keep "Player N".
-url: http://localhost:8000/?mock
+appId: com.workshop.gettoknow
 name: In turns with names
 ---
 - launchApp
 - tapOn:
-    css: "#plus"   # "More players" button (aria-label is not matched as text on web)
+    id: "plus"   # "More players" button
 - tapOn: "Next"
 - tapOn: "Next"
 - tapOn: "In turns"
-# The name fields sit below the visible area; web taps don't scroll, so scroll first.
+# The name fields sit below the visible area on small screens.
 - scrollUntilVisible:
     element:
-      css: "#names label:nth-child(1) input"
-    visibilityPercentage: 100
+      id: "name-2"
 - tapOn:
-    css: "#names label:nth-child(1) input"
+    id: "name-1"
 - inputText: "Anya"
+- tapOn:
+    id: "name-2"
+- inputText: "Bo"
+- hideKeyboard
 - tapOn: "Done"
-- assertVisible: "Anya, Player 2 and Player 3 · couples"
+- assertVisible: "Anya, Bo and Player 3 · couples"
 - tapOn: "Start game"
 - assertVisible: "Round 1"
 - assertVisible: "Question for Anya"
-- tapOn: "Pass → Player 2"
-- assertVisible: "Question for Player 2"
+- tapOn: "Pass → Bo"
+- assertVisible: "Question for Bo"
 - tapOn: "Pass → Player 3"
 - assertVisible: "Question for Player 3"
 - tapOn: "Pass → Anya"

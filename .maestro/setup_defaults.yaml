@@ -1,5 +1,5 @@
 # Defaults all the way: Next → Next → Done reaches the summary.
-url: http://localhost:8000/?mock
+appId: com.workshop.gettoknow
 name: Setup with defaults
 ---
 - launchApp

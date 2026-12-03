@@ -1,6 +1,6 @@
 // Run: node game.test.mjs
 import assert from 'node:assert/strict';
-import * as g from './game.js';
+import * as g from './src/game.js';
 
 assert.equal(g.fixRelationship('couple', 3), 'couples');
 assert.equal(g.fixRelationship('couples', 2), 'couple');

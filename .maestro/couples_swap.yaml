@@ -1,16 +1,16 @@
 # Romantic partner (2 players) becomes Several couples (3+); romance occasions only for couples.
-url: http://localhost:8000/?mock
+appId: com.workshop.gettoknow
 name: Relationship follows player count
 ---
 - launchApp
 - assertVisible: "Romantic partner"
 - assertNotVisible: "Several couples"
 - tapOn:
-    css: "#plus"   # "More players" button (aria-label is not matched as text on web)
+    id: "plus"   # "More players" button
 - assertVisible: "Several couples"
 - assertNotVisible: "Romantic partner"
 - tapOn:
-    css: "#minus"   # "Fewer players" button
+    id: "minus"   # "Fewer players" button
 - assertVisible: "Romantic partner"
 - tapOn: "Friends"
 - tapOn: "Next"
